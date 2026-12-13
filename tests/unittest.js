@@ -232,6 +232,18 @@ tape("normalizeSolution", function(test) {
     test.end();
 });
 
+tape("normalizeSolution orders disjoint clusters by their first sorted set", function(test) {
+    var normalized = venn.normalizeSolution({
+        C: {x: 10, y: 0, radius: 3},
+        B: {x: 1, y: 0, radius: 1},
+        A: {x: 0, y: 0, radius: 1}
+    }, null, function(a, b) { return a.setid.localeCompare(b.setid); });
+
+    test.ok(normalized.A.x < normalized.B.x, "the comparator orders sets within the overlap");
+    test.ok(normalized.B.x < normalized.C.x, "the larger disjoint set stays to the right");
+    test.end();
+});
+
 tape("disjointClusters", function(test) {
     var input = [
         {

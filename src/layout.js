@@ -571,9 +571,11 @@ export function normalizeSolution(solution, orientation, orientationOrder) {
         clusters[i].size = (bounds.xRange.max - bounds.xRange.min) * (bounds.yRange.max - bounds.yRange.min);
         clusters[i].bounds = bounds;
     }
-    clusters.sort(function(a, b) { return b.size - a.size; });
+    clusters.sort(function(a, b) {
+        return (orientationOrder && orientationOrder(a[0], b[0])) || b.size - a.size;
+    });
 
-    // orientate the largest at 0,0, and get the bounds
+    // Place the first cluster at the origin and get its bounds.
     circles = clusters[0];
     var returnBounds = circles.bounds;
 
